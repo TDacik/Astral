@@ -1,5 +1,5 @@
 (set-info :source Astral)
-(set-info :status unsat)
+(set-info :status sat)
 
 (include "predicates/singly-linked_list.smt2")
 
