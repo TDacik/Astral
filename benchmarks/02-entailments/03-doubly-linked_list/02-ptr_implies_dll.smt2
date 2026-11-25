@@ -6,6 +6,6 @@
 (declare-const x Ref_DLS)
 
 (assert (pto x (c_DLS nil nil)))
-(assert (not (dls x x nil nil)))
+(assert (not (dls x nil x nil)))
 
 (check-sat)

@@ -13,6 +13,6 @@
   )
 )
 
-(assert (not (dls x y nil nil)))
+(assert (not (dls x nil y nil)))
 
 (check-sat)

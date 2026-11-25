@@ -4,6 +4,7 @@
 (include "predicates/doubly-linked_list.smt2")
 
 (declare-const x Ref_DLS)
+(declare-const y Ref_DLS)
 
 (assert
   (sep
