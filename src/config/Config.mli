@@ -10,7 +10,7 @@ val check : unit -> unit
 
 val parse_cmdline : ?version:string -> unit -> string
 
-val to_json : unit -> Yojson.Basic.t
+val to_yaml : unit -> Yaml.value
 
 
 module Interactive : sig

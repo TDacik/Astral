@@ -50,7 +50,7 @@ let activate solver =
   Config.Encoding.set solver.encoding;
   Config.QuantifierEncoding.set solver.quantifier_encoding
 
-let json_stats solver =
+let yaml_stats solver =
   let open Unix in
   let sum t = t.tms_utime +. t.tms_stime +. t.tms_cutime +. t.tms_cstime in
   let total = List.fold_left (fun acc times -> acc +. sum times) 0.0 solver.stats in
@@ -58,18 +58,20 @@ let json_stats solver =
     List.mapi (fun i f -> Format.asprintf "Query #%d" i, sum f) solver.stats
     |> List.rev
   in
-  `Assoc [
+  `O [
      "Total time", `Float total;
-     "Queries",    `Assoc (List.map (fun (name, f) -> name, `Float f) stats)
+     "Queries",    `O (List.map (fun (name, f) -> name, `Float f) stats)
    ]
 
 let dump_stats solver = match solver.dump_queries with
   | `None -> ()
   | `Full dir ->
-    let path = Filename.concat dir "summary.json" in
-    let channel = open_out_gen [Open_creat; Open_wronly] 0o666 path in
-    Yojson.Basic.pretty_to_channel channel @@ json_stats solver;
-    close_out channel
+    let path = Filename.concat dir "summary.yaml" in
+    Out_channel.with_open_text path (fun c ->
+      yaml_stats solver
+      |> Yaml.to_string_exn
+      |> output_string c
+    )
 
 let init
   ?timeout

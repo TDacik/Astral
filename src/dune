@@ -6,8 +6,8 @@
     dolmen
     batteries
     ocamlgraph
-    yojson
     sexplib
+    yaml
 
     astral_cmd
 

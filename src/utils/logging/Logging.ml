@@ -143,7 +143,7 @@ module WithOutput(C : CONFIG_WITH_PATH) = struct
     debug_output ~name ~suffix:".dot" SL_graph.output_file graph
 
   let result result =
-    debug_output ~name:"result" ~suffix:".json" Json_output.output result
+    debug_output ~name:"result" ~suffix:".yaml" Yaml_output.output result
 
   let output filename print obj =
     debug_output ~name:filename ~suffix:"" (output_from_show print) obj

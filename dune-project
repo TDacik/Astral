@@ -18,13 +18,15 @@
     (dolmen (= 0.10))
     ocamlgraph
     sexplib
-    yojson
+    yaml
+
     (ppx_blob :build)
     (ppx_compare :build)
     (ppx_deriving :build)
 
     (alcotest :with-test)
     (qcheck :with-test)
+
     (odoc :with-doc)
   )
   (depopts

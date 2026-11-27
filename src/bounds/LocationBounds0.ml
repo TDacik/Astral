@@ -1,9 +1,9 @@
 include Sort.MonoMap(SortBound)
 
-let to_json bounds =
+let to_yaml bounds =
   bindings bounds
-  |> List.map (fun (sort, bound) -> (Sort.show sort, `String (SortBound.show bound)))
-  |> (fun xs -> `Assoc xs)
+  |> List.map (fun (sort, bound) -> (Sort.name sort, `String (SortBound.show bound)))
+  |> (fun xs -> `O xs)
 
 let init_sort sort alloc total =
   add sort (SortBound.init alloc total) empty

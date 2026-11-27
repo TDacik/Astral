@@ -86,11 +86,11 @@ let print () =
       | _ -> ()
   ) !params
 
-let to_json () =
-  `Assoc (
+let to_yaml () =
+  `O (
     List.filter_map (fun param -> match param.kind with
       | Bool (ref, _) -> Some (param.name, `Bool !ref)
-      | Int {get; _} -> Some (param.name, `Int (get ()))
+      | Int {get; _} -> Some (param.name, `Float (float_of_int @@ get ()))
       | String {get; _} -> Some (param.name, `String (get ()))
       | Action _ -> None
     ) !params

@@ -2,7 +2,7 @@ include Datatype_sig.MONO_MAP
   with type key := Sort.t
    and type data := SortBound.t
 
-val to_json : t -> Yojson.Basic.t
+val to_yaml : t -> Yaml.value
 
 val init_sort : Sort.t -> int -> int -> t
 

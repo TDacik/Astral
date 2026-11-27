@@ -16,9 +16,9 @@ let print_result result =
 
 let report result =
   print_result result;
-  let () = if Config.Statistics.get () then Json_output.print result else () in
+  let () = if Config.Statistics.get () then Yaml_output.print result else () in
   let () = if Config.JsonOutput.get () != ""
-           then Json_output.output (Config.JsonOutput.get ()) result
+           then Yaml_output.output (Config.JsonOutput.get ()) result
            else ()
   in
   ()

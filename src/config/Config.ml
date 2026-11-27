@@ -87,10 +87,10 @@ module Statistics = False(struct
 end)
 
 module JsonOutput = Path(struct
-  let name = "--json-output"
+  let name = "--yaml-output"
   let short_name = None
-  let help = "Store json output in provided file"
-  let default = "astral_result.json"
+  let help = "Store YAML output in provided file"
+  let default = "astral_result.yaml"
 end)
 
 module DebugDir = Path(struct
@@ -282,4 +282,4 @@ let parse_cmdline ?version () =
   CommandLine.parse take_file_once usage;
   InputFile.get ()
 
-let to_json = CommandLine.to_json
+let to_yaml = CommandLine.to_yaml

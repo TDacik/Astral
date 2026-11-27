@@ -73,29 +73,29 @@ let report () =
   Format.close_tbox ();
   Format.printf "\n\n"
 
-(** Json output *)
+(** YAML output *)
 
-let json_total () =
+let yaml_total () =
   let total = !stop -- !start in
-  `Assoc [
+  `O [
     "User time",   `Float total.tms_utime;
     "System time", `Float total.tms_stime;
     "User time (childs)",   `Float total.tms_cutime;
     "System time (cstime)", `Float total.tms_cstime;
   ]
 
-let json_phases () =
+let yaml_phases () =
   let stats = compute_stats () in
-  `List (List.map (fun (name, time, diff) ->
-    `Assoc [ name, `Assoc [
+  `A (List.map (fun (name, time, diff) ->
+    `O [ name, `O [
       "Diff", `Float (diff.tms_utime +. diff.tms_stime);
       "Diff (childs)", `Float (diff.tms_cutime +. diff.tms_cstime)
     ]]
   ) (compute_stats ()))
 
-let json_repr () =
+let yaml_repr () =
   let stats = compute_stats () in
-  `Assoc [
-    "Total time", json_total ();
-    "Phases",     json_phases ();
+  `O [
+    "Total time", yaml_total ();
+    "Phases",     yaml_phases ();
   ]
