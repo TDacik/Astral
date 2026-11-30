@@ -376,8 +376,7 @@ let compute phi distinguishers =
   let preds = GlobalSID.get_user_defined ~original:false () in
   let res =
     List.fold_left (fun acc pred ->
-      InductiveDefinition.print pred;
-      if InductiveDefinition.is_unsat pred then acc
+      if InductiveDefinition.is_unsat pred then Abstraction.M.add pred (Abstraction.unsat pred) acc
       else
         let res0 = Derivation.initial pred in
         let der, res = compute_fixpoint phi distinguishers pred res0 in

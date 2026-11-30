@@ -11,6 +11,8 @@ type t = {
   unfolding_depth : int;
 }
 
+val unsat : InductiveDefinition.t -> t
+
 val show : t -> string
 
 val get_root : ?params:SL.Term.t list -> t -> SL.Term.t
