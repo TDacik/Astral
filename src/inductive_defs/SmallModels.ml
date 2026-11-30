@@ -373,13 +373,16 @@ let debug_results res =
 
 let compute phi distinguishers =
   Logger.debug "Computing small models of predicates\n";
-  let preds = GlobalSID.get_user_defined ~original:true () in
+  let preds = GlobalSID.get_user_defined ~original:false () in
   let res =
     List.fold_left (fun acc pred ->
-      let res0 = Derivation.initial pred in
-      let der, res = compute_fixpoint phi distinguishers pred res0 in
-      Derivation.debug pred der;
-      Abstraction.M.add pred res acc
+      InductiveDefinition.print pred;
+      if InductiveDefinition.is_unsat pred then acc
+      else
+        let res0 = Derivation.initial pred in
+        let der, res = compute_fixpoint phi distinguishers pred res0 in
+        Derivation.debug pred der;
+        Abstraction.M.add pred res acc
     ) Abstraction.M.empty preds
   in
   debug_results res;

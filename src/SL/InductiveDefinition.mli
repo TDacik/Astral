@@ -47,6 +47,9 @@ val fields : t -> Field.t list
 val dependencies : t -> string list
 (** Return names of predicates used in inductive cases. *)
 
+val is_unsat : t -> bool
+(** True if inductive definition is not never satisfiable. *)
+
 val is_ite : t -> bool
 
 val map : (SL.t -> SL.t) -> t -> t

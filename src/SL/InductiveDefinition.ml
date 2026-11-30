@@ -37,11 +37,17 @@ let mk_call id xs = SL.mk_predicate (name id) xs
 
 let mk name header def =
   let base, inductive = match SL.view def with
+    | False -> [], []
     | Or xs -> List.partition SL.is_atomic xs
     | _ when SL.is_atomic def -> [def], []
     | _ -> [], [def]
   in
   {name = name; header = header; base_cases = base; inductive_cases = inductive}
+
+let is_unsat def =
+  match def.base_cases, def.inductive_cases with
+  | [], [] -> true
+  | _ -> false
 
 let arity self = List.length self.header
 
