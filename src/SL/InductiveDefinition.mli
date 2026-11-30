@@ -50,7 +50,7 @@ val dependencies : t -> string list
 val is_unsat : t -> bool
 (** True if inductive definition is not never satisfiable. *)
 
-val is_ite : t -> bool
+val has_ite : t -> bool
 
 val map : (SL.t -> SL.t) -> t -> t
 

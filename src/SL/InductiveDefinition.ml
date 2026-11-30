@@ -55,7 +55,9 @@ let signature self = List.map SL.Variable.get_sort self.header
 
 let cases id = id.base_cases @ id.inductive_cases
 
-let is_ite id = List.length (cases id) == 1
+let has_ite id =
+  SL.mk_star @@ cases id
+  |> SL.exists (fun phi -> match SL.view phi with Ite _ -> true | _ -> false)
 
 let get_base_cases id =
   let aux case = match SL.view case with
