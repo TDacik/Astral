@@ -53,7 +53,7 @@ class Config:
             "--backend", self.backend,
             "--encoding", self.encoding,
             "--qf-encoding", self.qf_encoding,
-            "--json-output", TMP + name + ".json",
+            "--yaml-output", TMP + name + ".yaml",
         ]
         + (["--strong-separation"] if self.strong_separation else [])
         + (["--verify-model", "--produce-models"] if self.verify_model else [])
