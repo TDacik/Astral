@@ -67,7 +67,7 @@ module Make(C : CONFIG) () = struct
       | BlockBegin t | BlockEnd t -> get_width t
       | Application (app, args) -> Operation.get_width app @@ List.map get_width args
 
-    let null = Const (Bitvector.of_int 0 C.width)
+    let null = Const (Bitvector.of_int 0 ~width:C.width)
 
     let mk_var size name = Var (Variable.mk size name)
 
@@ -77,7 +77,7 @@ module Make(C : CONFIG) () = struct
 
     let mk_fresh_ptr_var name = mk_fresh_var C.width name
 
-    let mk_const ~size value = Const (Bitvector.of_int value size)
+    let mk_const ~size value = Const (Bitvector.of_int value ~width:size)
 
     let mk_block_begin t = BlockBegin t
 
@@ -189,7 +189,7 @@ module Make(C : CONFIG) () = struct
       let loc_sort = Sort.mk_bitvector C.width in
       let arr_sort = Sort.mk_array loc_sort loc_sort in
       {
-        null = SMT.Bitvector.mk_const_of_int 0 C.width;
+        null = SMT.Bitvector.mk_const_of_int 0 ~width:C.width;
         begin_arr = SMT.Array.mk_var "__arr_begin" arr_sort;
         end_arr = SMT.Array.mk_var "__arr_end" arr_sort;
       }

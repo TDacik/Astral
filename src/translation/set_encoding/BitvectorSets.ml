@@ -100,14 +100,14 @@ let hex_to_bin str = BatString.fold_left (fun acc digit ->
 ) "" str
 
 (** Translate a bitstring to the set which it encodes. *)
-let inverse_translation (bitstring : String.t) n =
-  let acc = Sets.mk_empty (Sort.Bitvector n) in
+let inverse_translation (bitstring : String.t) width =
+  let acc = Sets.mk_empty (Sort.Bitvector width) in
   let set = match String.get bitstring 1 with
   | 'b' ->
     BatString.fold_lefti
       (fun acc index bit ->
         if bit == '1'
-        then Bitvector.mk_const_of_int index n :: acc
+        then Bitvector.mk_const_of_int ~width index :: acc
         else acc
       ) [] (BatString.rev bitstring)
   | 'x' ->
@@ -115,12 +115,12 @@ let inverse_translation (bitstring : String.t) n =
     BatString.fold_lefti
       (fun acc index bit ->
         if bit == '1'
-        then Bitvector.mk_const_of_int index n :: acc
+        then Bitvector.mk_const_of_int ~width index :: acc
         else acc
       ) [] (BatString.rev bitstring)
 
   in
-  Sets.mk_constant (Sort.Bitvector n) set
+  Sets.mk_constant (Sort.Bitvector width) set
 
 (** Rewriting of standart sets to bitvector sets.
 

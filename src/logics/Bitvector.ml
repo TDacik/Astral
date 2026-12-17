@@ -14,7 +14,7 @@ let width = snd
 
 (* ==== Constructors ==== *)
 
-let of_int n width = (n, width)
+let of_int n ~width = (n, width)
 
 let zero width = (0, width)
 let one width = (1, width)

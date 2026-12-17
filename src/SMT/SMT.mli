@@ -224,7 +224,7 @@ module Bitvector : sig
   val mk_fresh_var : string -> Sort.t -> t
 
   val mk_const : Bitvector.t -> t
-  val mk_const_of_int : int -> int -> t
+  val mk_const_of_int : int -> width:int -> t
   val mk_const_of_string : string -> t
 
   val mk_zero : int -> t

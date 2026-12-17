@@ -12,7 +12,7 @@ include Datatype_sig.PRINTABLE with type t := t
 
 (** {2} Constructors *)
 
-val of_int : int -> width -> t
+val of_int : int -> width:width -> t
 
 val of_string : string -> t
 

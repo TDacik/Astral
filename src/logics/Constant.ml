@@ -58,7 +58,7 @@ let mk_const sort name = Const (ID.mk name, sort)
 let mk_int x = Int x
 let mk_bitvector bv = Bitvector bv
 let mk_bitvector_of_string str = Bitvector (Bitvector.of_string str)
-let mk_bitvector_of_int i width = Bitvector (Bitvector.of_int i width)
+let mk_bitvector_of_int i ~width = Bitvector (Bitvector.of_int i ~width)
 let mk_array ?default bindings = Array (Enum (default, bindings))
 
 (* TODO: check existence *)
@@ -86,11 +86,11 @@ let rec map fn = function
   | Array _ -> failwith "TODO: map array"
 
 let default = function
-  | Sort.Bitvector n -> mk_bitvector_of_int 0 n
+  | Sort.Bitvector width -> mk_bitvector_of_int 0 ~width
   | _ -> failwith "TODO"
 
 (** Lazily enumerate all constants of the given sort. *)
 let enumerate : Sort.t -> t Seq.t = function
   | Sort.Bool -> List.to_seq [tt; ff]
   | Int -> Seq.map mk_int @@ Seq.ints 0
-  | Bitvector width -> Seq.map (fun i -> mk_bitvector_of_int i width) @@ Seq.ints 0
+  | Bitvector width -> Seq.map (mk_bitvector_of_int ~width) @@ Seq.ints 0
