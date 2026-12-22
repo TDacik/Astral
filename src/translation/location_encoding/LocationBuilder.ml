@@ -131,10 +131,10 @@ module Make (Locations : LOCATIONS_BASE) = struct
         StackHeapModel.Location.mk_smt loc_const
       (* Translate using index in sort encoding *)
       else if Sort.Map.is_empty self.mapping then
-        inverse_translate_aux self model (SMT.of_const loc_const)
+        inverse_translate_aux self model (SMT.of_constant loc_const)
       (* Translate using interpretation of mapper *)
       else
-        let orig_sort = inverse_translate_sort self (SMT.of_const loc_const) in
+        let orig_sort = inverse_translate_sort self (SMT.of_constant loc_const) in
         let mapper = get_of_loc self orig_sort in
         let interp = SMT.Model.eval model mapper in
         let const = Constant.select interp loc_const in

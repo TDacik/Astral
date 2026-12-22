@@ -581,7 +581,7 @@ let translate_phi (ctx : Context.t) ssl_phi =
   let translate_footprint ctx model fp =
     Model.eval model fp
     |> Constant.get_elems
-    |> List.map (fun loc -> SMT.of_const loc, Locations.inverse_translate ctx.locs model loc)
+    |> List.map (fun loc -> SMT.of_constant loc, Locations.inverse_translate ctx.locs model loc)
 
   let translate_model ctx model =
     let domain = translate_footprint ctx model ctx.global_footprint in
