@@ -268,6 +268,8 @@ val is_symbolic_heap : t -> bool
 val is_symbolic_heap_entl : t -> bool
 
 val is_negation_free : t -> bool
+(** True if the formula does not contain negation in spatial part
+    (negations in SMT terms are not considered). *)
 
 val is_positive : t -> bool
 

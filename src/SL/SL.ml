@@ -228,6 +228,7 @@ let rec negate_pure phi = match view phi with
   | Distinct xs -> mk_eq xs
   | Eq xs -> mk_distinct xs
   | Star xs -> mk_or @@ List.map negate_pure xs (* Treat star as classical conjunction *)
+  | Pure psi -> mk_pure @@ SMT.Boolean.mk_not psi
 
 (** Simplify to emp, instead of true
 
@@ -399,10 +400,14 @@ let is_positive =
     | _ -> true
   )
 
+(** Check if separation logic does not contain negation. Negation inside
+    pure part is fine. *)
 let is_negation_free =
-  for_all (function
-    | Application (Not, _) | Application (GuardedNot, _) -> false
-    | _ -> true
+  for_all' (function
+    | Variable _ -> `Answer true
+    | Application (Not, _) | Application (GuardedNot, _) -> `Answer false
+    | Application (Pure, _) -> `Answer true
+    | _ -> `Descend
   )
 
 let as_equality phi = match view phi with

@@ -204,6 +204,8 @@ let is_var = function Variable _ -> true | _ -> false
 let is_atom = function Application (_, []) -> true | _ -> false (* TODO: var? *)
 let is_constant = function Application (Constant c, []) -> true | _ -> false
 
+let is_boolean t = Sort.equal Sort.bool @@ get_sort t
+
 let mk_var name sort = Variable (Variable.mk name sort)
 let mk_fresh_var name sort = Variable (Variable.mk_fresh name sort)
 
@@ -214,7 +216,7 @@ let mk_binder binder vars x = match vars with
   | _ -> Binder (binder, vars, x)
 
 let of_var var = Variable var
-let of_const = mk_constant
+let of_constant = mk_constant
 
 let to_constant = function Application (Constant c, []) -> c | _ -> failwith "Not a constant"
 
@@ -288,6 +290,20 @@ let rec exists pred phi = match phi with
 
 let for_all_apps pred =
   for_all (function Application (app, _) -> pred app | _ -> true)
+
+let rec for_all' pred phi = match phi with
+  | Variable _ ->
+    (match pred phi with
+      | `Answer b -> b
+      | `Descend -> assert false)
+  | Application (_, xs) ->
+    (match pred phi with
+      | `Answer b -> b
+      | `Descend -> List.for_all (for_all' pred) xs)
+  | Binder (_, _, x) ->
+    (match pred x with
+      | `Answer b -> b
+      | `Descend -> for_all' pred x)
 
 (** Variables & terms *)
 
@@ -710,7 +726,7 @@ module Bitvector = struct
   let mk_sort width = Sort.mk_bitvector width
 
   let mk_const bv = mk_app (Constant (Constant.mk_bitvector bv)) []
-  let mk_const_of_int i width = mk_const @@ Bitvector.of_int i width
+  let mk_const_of_int i ~width = mk_const @@ Bitvector.of_int i ~width
   let mk_const_of_string str = mk_const @@ Bitvector.of_string str
 
   let get_width bv = Sort.get_width @@ get_sort bv
@@ -728,6 +744,8 @@ module Bitvector = struct
   let mk_plus width xs =
     let neutral = mk_full_ones width in
     mk_smart_app ~neutral (BitPlus width) xs
+
+  let mk_plus2 x y = mk_plus (get_width x) [x; y]
 
   let mk_neg bv = mk_app BitNeg [bv]
 
