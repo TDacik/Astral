@@ -196,6 +196,7 @@ module type LOGIC = sig
   val to_bench :
     ?pred_sigs:pred_sigs ->
     ?source:string ->
+    ?comment:string ->
     ?status:[< `Sat | `Unsat | `Unknown] ->
     ?options:string ->
     t -> string
@@ -203,6 +204,7 @@ module type LOGIC = sig
   val output_benchmark :
     ?pred_sigs:pred_sigs ->
     ?source:string ->
+    ?comment:string ->
     ?status:[< `Sat | `Unsat | `Unknown] ->
     ?options:string ->
     string -> t -> unit

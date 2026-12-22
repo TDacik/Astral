@@ -56,7 +56,7 @@ let generate_definitions phi heap_sort =
   +++ (String.concat "\n\n" @@ List.map declare_pred predicates)
   (*++ "(set-option :use-freed-predicate)"*)
 
-let output_benchmark ?source ?status path (input : ParserContext.t) =
+let output_benchmark ?source ?status ?comment path (input : ParserContext.t) =
   let phi = SL.mk_and input.assertions in
   let options =
     (* TODO: handle other built-in elements properly
@@ -64,4 +64,4 @@ let output_benchmark ?source ?status path (input : ParserContext.t) =
     Option.some @@ generate_definitions phi input.heap_sort
   in
   let pred_sigs = GlobalSID.get_signatures () in
-  output_benchmark ~pred_sigs ?source ?status ?options path phi
+  output_benchmark ~pred_sigs ?source ?status ?comment ?options path phi

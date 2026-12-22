@@ -22,7 +22,7 @@ val init :
     @param use_builtins_defs Use builtin sorts, structures and inductive definitions
     @param dump_queries Store queries in directory given by the path. *)
 
-val solve : ?timeout:Int.t -> solver -> SL.t -> [ `Sat of StackHeapModel.t option | `Unsat | `Unknown of string ]
+val solve : ?timeout:Int.t -> ?comment:string -> solver -> SL.t -> [ `Sat of StackHeapModel.t option | `Unsat | `Unknown of string ]
 (** Check satisfiability of a formula.
 
     @param timeout Timeout in seconds. When the given limit is reached, return unknown.
@@ -43,11 +43,11 @@ val dump_stats : solver -> unit
 exception UnknownResult of string
 (** Exception raised when the result of query is not known (e.g., because of timeout). *)
 
-val check_sat : solver -> SL.t -> bool
+val check_sat : ?comment:string -> solver -> SL.t -> bool
 (** [check_sat solver F] checks satisfiability of F. *)
 
-val check_entl : solver -> SL.t -> SL.t -> bool
+val check_entl : ?comment:string -> solver -> SL.t -> SL.t -> bool
 (** [check_entl solver F G] checks validity of the entailment F |= G. *)
 
-val check_equiv : solver -> SL.t -> SL.t -> bool
+val check_equiv : ?comment:string -> solver -> SL.t -> SL.t -> bool
 (** [check_equiv solver F G] checks equivalence of F and G. *)

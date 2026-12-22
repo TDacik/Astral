@@ -921,11 +921,17 @@ let rec sort_to_sexp sort = match sort with
   | Array (dom, range) -> Sexp.List [Sexp.Atom "Array"; sort_to_sexp dom; sort_to_sexp range]
   | other -> Sexp.Atom (Sort.smt2_name other)
 
-let header with_decls phi source status options =
+let header with_decls phi source comment status options =
   let open PrintUtils in
   let source = match source with
     | None -> ""
     | Some source -> F.asprintf "(set-info :source %s)" source
+  in
+  let comment = match comment with
+    | None -> ""
+    | Some comment ->
+      String.split_on_char '\n' comment
+      |> String.concat "\n;; "
   in
   let status = match status with
     | None | Some `Unknown -> "(set-info :status unknown)"
@@ -937,7 +943,7 @@ let header with_decls phi source status options =
     | Some options -> options
   in
   let vars = String.concat "\n" @@ List.map declare_var (BatList.remove (free_vars phi) Variable.nil) in
-  source ++ status +++ options +++ vars
+  source ++ comment +++ status +++ options +++ vars
 
 let binder_var var =
   Sexp.List [Sexp.Atom (Variable.escaped_name var); sort_to_sexp @@ Variable.get_sort var]
@@ -1020,14 +1026,14 @@ let to_sexp_aux phi =
     pre ^ "\n\n" ^ post
   | phi -> f [Sexp.Atom "assert"; to_sexp phi]
 
-let to_bench ?(pred_sigs=[]) ?source ?status ?options phi =
-  let header = header true phi source status options in
+let to_bench ?(pred_sigs=[]) ?source ?comment ?status ?options phi =
+  let header = header true phi source comment status options in
   let body = to_sexp_aux @@ introduce_casts pred_sigs phi in
   PrintUtils.(+++) header body
 
-let output_benchmark ?(pred_sigs=[]) ?source ?status ?options path phi =
+let output_benchmark ?(pred_sigs=[]) ?source ?comment ?status ?options path phi =
   let channel = open_out path in
-  output_string channel @@ to_bench ~pred_sigs ?source ?status ?options phi;
+  output_string channel @@ to_bench ~pred_sigs ?source ?comment ?status ?options phi;
   Out_channel.close channel
 
 (* ----------------------------------------------------------------------------

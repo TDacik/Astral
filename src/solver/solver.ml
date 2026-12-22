@@ -122,7 +122,7 @@ let add_heap_sort heap_sort solver =
 let add_inductive_definition solver def =
   SID.register_user_defined def
 
-let _solve solver phi =
+let _solve ?comment solver phi =
   reset ();
   activate solver;
   LoggerState.new_query `Sat;
@@ -137,7 +137,7 @@ let _solve solver phi =
     Input.add_vars input vars
   in
   (*Debug.input "input" ?source:solver.source input;*)
-  Logger.sl_benchmark "input" ?source:solver.source input;
+  Logger.sl_benchmark "input" ?source:solver.source ?comment input;
   let result = Engine.solve input in
   Profiler.finish ();
   Logger.result result;
@@ -150,7 +150,7 @@ let _solve solver phi =
 exception UnknownResult of string
 exception Timeout
 
-let solve ?timeout solver phi =
+let solve ?timeout ?comment solver phi =
   let timeout = match solver.timeout, timeout with
     | None, None -> None
     | Some solver_to, None -> Some solver_to
@@ -162,7 +162,7 @@ let solve ?timeout solver phi =
     Sys.set_signal Sys.sigalrm (Sys.Signal_handle (function _ -> raise Timeout));
     ignore @@ Unix.alarm timeout;
     let solver = {solver with timeout = Some timeout} in
-    try _solve solver phi
+    try _solve ?comment solver phi
     with Timeout -> `Unknown "astral timeout"
 
 let lift res = function
@@ -170,14 +170,14 @@ let lift res = function
   | `Unsat -> not res
   | `Unknown reason -> raise @@ UnknownResult reason
 
-let check_sat solver phi = lift true @@ solve solver phi
+let check_sat ?comment solver phi = lift true @@ solve ?comment solver phi
 
-let check_entl solver lhs rhs =
+let check_entl ?comment solver lhs rhs =
   let phi = SL.mk_gneg lhs rhs in
-  lift false @@ solve solver phi
+  lift false @@ solve ?comment solver phi
 
-let check_equiv solver lhs rhs =
+let check_equiv ?comment solver lhs rhs =
   let phi1 = SL.mk_gneg lhs rhs in
   let phi2 = SL.mk_gneg rhs lhs in
   let phi = SL.mk_or [phi1; phi2] in
-  lift false @@ solve solver phi
+  lift false @@ solve ?comment solver phi

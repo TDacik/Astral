@@ -59,9 +59,9 @@ module type LOGGER_WITH_OUTPUT = sig
 
   include LOGGER
 
-  val sl_formula : ?source:string -> ?status:status -> string -> SL.t -> unit
+  val sl_formula : ?source:string -> ?comment:string -> ?status:status -> string -> SL.t -> unit
 
-  val sl_benchmark : ?source:string -> ?status:status -> string -> ParserContext.t -> unit
+  val sl_benchmark : ?source:string -> ?comment:string -> ?status:status -> string -> ParserContext.t -> unit
 
   val inductive_predicate : ?name:string -> InductiveDefinition.t -> unit
 
