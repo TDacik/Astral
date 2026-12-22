@@ -54,6 +54,8 @@ module Init () = struct
   let rec translate_sort = function
     | Sort.Bitvector n -> BW.mk_bv_sort n
     | Sort.Array (dom, range) -> BW.mk_array_sort (translate_sort dom) (translate_sort range)
+    | Sort.Bool -> BW.mk_bv_sort 1
+    | other -> failwith @@ Sort.show other
 
   module C = SMT.Variable.Map
 
@@ -132,6 +134,7 @@ module Init () = struct
     | SMT.BitXor ([bv1; bv2], sort) -> BW.mk_term2 Bv_xor (translate bv1) (translate bv2)
     | SMT.BitImplies (bv1, bv2) -> BW.mk_term2 Bv_or (BW.mk_term1 Bv_not (translate bv1)) (translate bv2)
     | SMT.BitNot bv -> BW.mk_term1 Bv_not (translate bv)
+    | SMT.BitNeg bv -> BW.mk_term1 Bv_neg (translate bv)
     | SMT.BitShiftLeft (bv, rotate) -> BW.mk_term2 Bv_shl (translate bv) (translate rotate)
     | SMT.BitShiftRight (bv, rotate) -> BW.mk_term2 Bv_shr (translate bv) (translate rotate)
 
