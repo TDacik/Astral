@@ -20,8 +20,16 @@ module Variable = struct
 
   include Variable
 
+  let of_smt v = mk (SMT.Variable.get_name v) (SMT.Variable.get_sort v)
+
+  let to_smt_var v = match get_sort v with
+    | Loc _ -> raise @@ Invalid_argument "SL.Variable.to_smt: not a pure variable"
+    | sort -> SMT.Variable.mk (get_name v) sort
+
+  let to_smt v = SMT.of_var @@ to_smt_var v
+
   let is_pure var = not @@ Sort.is_loc @@ Variable.get_sort var
-  
+
   let translate_to_smt ?sort_of_nil var =
     let translate_sort = function
       | Sort.Loc (sort_name, _) -> Sort.mk_uninterpreted @@ Identifier.show sort_name

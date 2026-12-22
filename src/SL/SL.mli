@@ -11,6 +11,16 @@ module Variable : sig
 
   val nil : t
 
+  val of_smt : SMT.Variable.t -> t
+  (** Convert SMT variable to SL variable. This function is total since every
+      SMT variable can be represented as SL variable. *)
+
+  val to_smt : t -> SMT.t
+  (** Convert pure SL variable to SMT variable. If input variable has location
+      sort, [Invalid_argument] is raised. *)
+
+  val to_smt_var : t -> SMT.Variable.t
+
   val is_nil : t -> bool
 
   val is_loc : t -> bool
