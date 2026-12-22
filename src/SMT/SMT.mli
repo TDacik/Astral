@@ -101,7 +101,12 @@ val is_var : t -> bool
 
 val is_constant : t -> bool
 
+val of_constant : Constant.t -> t
+
 val to_constant : t -> Constant.t
+
+val is_boolean : t -> bool
+(** True if the term has the boolean sort. *)
 
 module Boolean : sig
 
@@ -243,6 +248,10 @@ module Bitvector : sig
 
   val mk_plus : int -> t list -> t
 
+  val mk_plus2 : t -> t -> t
+
+  val mk_minus : t -> t -> t
+
   val mk_not : t -> t
 
   val mk_and : int -> t list -> t
@@ -260,6 +269,9 @@ module Bitvector : sig
 
   val mk_lesser : t -> t -> t
   val mk_lesser_eq : t -> t -> t
+
+  val mk_greater : t -> t -> t
+  val mk_greater_eq : t -> t -> t
 
   val get_width : t -> int
 

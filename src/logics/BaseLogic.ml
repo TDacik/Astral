@@ -625,6 +625,9 @@ module Arithmetic = struct
   let mk_lesser lhs rhs = mk_app Lesser [lhs; rhs]
   let mk_lesser_eq lhs rhs = mk_app LesserEqual [lhs; rhs]
 
+  let mk_greater lhs rhs = mk_app Lesser [rhs; lhs]
+  let mk_greater_eq lhs rhs = mk_app LesserEqual [rhs; lhs]
+
 end
 
 module Sets = struct
@@ -771,6 +774,9 @@ module Bitvector = struct
 
   let mk_lesser bv1 bv2 = mk_app BitUnsignedLesser [bv1; bv2]
   let mk_lesser_eq bv1 bv2 = mk_app BitUnsignedLesserEqual [bv1; bv2]
+
+  let mk_greater lhs rhs = mk_app BitUnsignedLesser [rhs; lhs]
+  let mk_greater_eq lhs rhs = mk_app BitUnsignedLesserEqual [rhs; lhs]
 
 end
 
