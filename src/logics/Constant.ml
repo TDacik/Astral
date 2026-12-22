@@ -71,6 +71,8 @@ let is_true = equal tt
 
 let get_int = function Int i -> i
 
+let get_bv_as_int = function Bitvector (n, _) -> n
+
 let get_elems = function Set xs -> xs
 
 let select arr x = match arr with

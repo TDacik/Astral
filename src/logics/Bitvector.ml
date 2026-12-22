@@ -50,6 +50,8 @@ let to_bits (x, width) = BatString.rev @@ String.init width (nth_bit x)
 
 let to_string bv = "#b" ^ to_bits bv
 
+let to_string_dec (n, _) = string_of_int n
+
 (* ==== Conversion to set ==== *)
 
 let to_set bv =
@@ -61,7 +63,7 @@ let to_set bv =
       | '0' -> acc
     ) (BatString.rev @@ to_bits bv) []
 
-let show = to_string
+let show = to_string_dec
 
 module Self = struct
   type nonrec t = t

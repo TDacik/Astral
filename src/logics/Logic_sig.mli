@@ -126,7 +126,7 @@ module type LOGIC = sig
 
   val of_var : Variable.t -> t
 
-  val of_const : Constant.t -> t
+  val of_constant : Constant.t -> t
 
   val get_sort_in_term : string -> t -> Sort.t
 
@@ -165,6 +165,8 @@ module type LOGIC = sig
   val exists : (t -> bool) -> t -> bool
 
   val for_all : (t -> bool) -> t -> bool
+
+  val for_all' : (t -> [`Answer of bool | `Descend]) -> t -> bool
 
   val select_subformulae : (t -> bool) -> t -> t list
 
