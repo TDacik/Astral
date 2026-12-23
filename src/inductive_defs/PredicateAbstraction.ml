@@ -15,6 +15,19 @@ type t = {
   unfolding_depth : int;
 }
 
+let unsat id = {
+  id = id;
+  root = List.hd @@ InductiveDefinition.header id;
+  allocated = [];
+  never_allocated = InductiveDefinition.header id;
+
+  skeleton_fields = []; (* Not needed *)
+
+  stable_size = 0;
+  fixpoint_size = 0.0;
+  unfolding_depth = 0;
+}
+
 let param_position self var =
   fst @@ BatList.findi (fun _ -> SL.Variable.equal var) self.id.header
 
