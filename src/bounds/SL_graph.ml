@@ -140,8 +140,12 @@ let update g1 g2 =
     ) g product
 
 let saturate_heap_terms phi g =
+  let positive = match SL.view phi with
+    | SL.GuardedNeg (lhs, _) -> lhs
+    | _ -> phi
+  in
   let heap_terms =
-    SL.get_terms phi
+    SL.get_terms positive
     |> List.filter SL.Term.is_heap_term
   in
   List.fold_left (fun acc term ->
