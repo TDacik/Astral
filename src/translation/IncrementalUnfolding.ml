@@ -62,6 +62,14 @@ module Make (Encoding : Translation_sig.ENCODING) (Backend : Backend_sig.BACKEND
     |> List.map (SL.translate_pure_with_heap_term (Translation.translate_term ctx))
     |> SMT.Boolean.mk_and
 
+  let can_apply_lookahead cond to_remove =
+    let atoms = match SL.view cond with SL.And xs -> xs | _ -> [cond] in
+    List.for_all (fun atom -> match SL.view atom with
+      | SL.Eq [x; y] ->
+        SL.Term.MonoList.mem x to_remove || SL.Term.MonoList.mem y to_remove
+      | _ -> false
+    ) atoms
+
   let apply_lookahead (cond : SL.t) to_remove lookaheads =
     let atoms = match SL.view cond with SL.And xs -> xs | _ when SL.is_atom cond -> [cond] in
     let res = List.map (fun atom -> match SL.view atom with
@@ -132,7 +140,7 @@ module Make (Encoding : Translation_sig.ENCODING) (Backend : Backend_sig.BACKEND
           let ground = List.map SL.Term.of_var @@ SL.free_vars ctx.phi in
           let to_remove = SL.Term.MonoList.inter xs existentials in
           let lookaheads = List.map (compute_lookahaed sl_graph ground ctx.heap_sort) to_remove in
-          if List.for_all Option.is_some lookaheads then
+          if can_apply_lookahead cond to_remove && List.for_all Option.is_some lookaheads then
             let lookaheads = List.map Option.get lookaheads in
             let c0, hint = apply_lookahead cond to_remove lookaheads in
             let c = SL.translate_pure_with_heap_term (Translation.translate_term ctx) c0 in
