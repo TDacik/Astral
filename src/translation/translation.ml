@@ -96,6 +96,9 @@ module Make (Encoding : Translation_sig.ENCODING) (Backend : Backend_sig.BACKEND
     (Boolean.ff, Boolean.tt, Footprints.singleton @@ Sets.mk_empty ctx.fp_sort)
 
   and translate_pure ctx domain term =
+    (* Quantifier elimination may introduce heap-terms even in pure terms. *)
+    let term = SL.translate_pure_with_heap_term (translate_term ctx) (SL.of_smt term) in
+
     let domain_def = Sets.mk_eq_empty domain in
     let semantics = Boolean.mk_and [term; domain_def] in
     let axioms = Boolean.tt in
