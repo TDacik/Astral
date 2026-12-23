@@ -67,6 +67,10 @@ module StructDef = struct
 
   let is_lifted def = def.lifted
 
+  let get_lifted def =
+    assert (is_lifted def);
+    Field.get_sort @@ List.hd def.fields
+
   let field_index def field =
     Option.get @@ List.find_index (Field.equal field) def.fields
 

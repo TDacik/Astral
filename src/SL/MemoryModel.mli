@@ -53,6 +53,8 @@ module StructDef : sig
 
   val is_lifted : t -> bool
 
+  val get_lifted : t -> Sort.t
+
   val ls : t
 
   val get_name : t -> string
